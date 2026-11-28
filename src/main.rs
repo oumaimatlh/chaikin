@@ -1,6 +1,8 @@
 mod point; 
+mod drawing; 
 use macroquad::prelude::*;
 use point::*;
+use drawing::*;
 
 #[macroquad::main("CHAIKIN")]
 async fn main() {
@@ -15,7 +17,7 @@ async fn main() {
             let point = mouse_position(); //return tuple (f32, f32)
             add_point(&mut points, point);
         }
-
+        draw_circle_point(&points);
         next_frame().await
     }
 }

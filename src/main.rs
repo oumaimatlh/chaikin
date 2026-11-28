@@ -1,28 +1,63 @@
-mod point; 
-mod drawing; 
+mod chaikin;
+mod drawing;
+#[cfg(test)]
+mod test_units;
+
 use macroquad::prelude::*;
-use point::*;
 use drawing::*;
+use chaikin::*;
 
 #[macroquad::main("CHAIKIN")]
 async fn main() {
-    let mut points:Vec<Point> = vec![]; 
+    let mut points: Vec<Point> = vec![];
+    let mut current_points: Vec<Point> = vec![];
+
+    let mut is_animated = false;
+    let mut iteration = 0;
+
+    let mut last_iteration_time = get_time();
+
     loop {
-        
         clear_background(BLACK);
 
-        let click_mouse = is_mouse_button_pressed(MouseButton::Left);
-
-        if click_mouse {
-            let point = mouse_position(); //return tuple (f32, f32)
-            add_point(&mut points, point);
+        if is_key_pressed(KeyCode::Escape) {
+            break;
         }
+
+        if is_key_pressed(KeyCode::Enter) && points.len() >= 3 && !is_animated{
+            is_animated = true;
+            iteration = 0;
+            current_points = points.clone();
+            last_iteration_time = get_time();
+        }
+
+        if is_animated {
+            let current_time = get_time();
+            if current_time - last_iteration_time >= 0.8 {
+                if iteration < 7 {
+                    current_points = chaikin_iteration(&current_points);
+                    iteration += 1;
+                } else {
+                    current_points = points.clone();
+                    iteration = 0;
+                }
+                last_iteration_time = current_time;
+            }
+        }
+
+        if !is_animated {
+            if is_mouse_button_pressed(MouseButton::Left) {
+                let point = mouse_position();
+                add_point(&mut points, point);
+            }
+        }
+
         draw_circle_point(&points);
-        next_frame().await
+        if is_animated {
+            draw_line_points(&current_points);
+        } else {
+            draw_line_points(&points);
+        }
+        next_frame().await;
     }
 }
-
-//Creation Window
-//Interaction mouse : Detection clic et récuperer la position  du cursreur 
-    //is_mouse_bvutton_pressed(MouseButton::Left) => detect clic left pdt frame courant
-    //mouse_position: coordonnées x, y d mous 

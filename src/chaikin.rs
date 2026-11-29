@@ -31,3 +31,32 @@ pub fn chaikin_iteration(points: &[Point]) -> Vec<Point> {
 
     new_points
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pt(x: f32, y: f32) -> Point {
+        Point { x, y }
+    }
+
+    #[test]
+    fn test_coordinates() {
+        let out = chaikin_iteration(&[pt(0.0, 0.0), pt(100.0, 0.0), pt(100.0, 100.0)]);
+        assert_eq!((out[1].x, out[1].y), (75.0, 0.0));
+        assert_eq!((out[2].x, out[2].y), (100.0, 25.0));
+    }
+
+    #[test]
+    fn test_point_count() {
+        let out = chaikin_iteration(&[pt(0.0, 0.0), pt(50.0, 50.0), pt(100.0, 0.0)]);
+        assert_eq!(out.len(), 2 * 3 - 2);
+    }
+
+    #[test]
+    fn test_edge_cases() {
+        assert_eq!(chaikin_iteration(&[]).len(), 0);
+        assert_eq!(chaikin_iteration(&[pt(1.0, 1.0)]).len(), 1);
+        assert_eq!(chaikin_iteration(&[pt(0.0, 0.0), pt(10.0, 10.0)]).len(), 2);
+    }
+}

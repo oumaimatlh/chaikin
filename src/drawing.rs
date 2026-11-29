@@ -7,6 +7,18 @@ pub struct Point {
 }
 
 pub fn add_point(points: &mut Vec<Point>, point: (f32, f32)) {
+    let epsilon = 5.0;
+
+    if let Some(last) = points.last() {
+        let dx = last.x - point.0;
+        let dy = last.y - point.1;
+        let distance_sq = dx * dx + dy * dy;
+
+        if distance_sq <= epsilon * epsilon {
+            return;
+        }
+    }
+
     points.push(Point {
         x: point.0,
         y: point.1,

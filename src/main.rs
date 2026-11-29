@@ -67,6 +67,12 @@ async fn main() {
         if is_animated || check_2point {
             draw_line_points(&current_points);
         }
+        let point_count = if is_animated || check_2point {
+            current_points.len()
+        } else {
+            points.len()
+        };
+        draw_text(&format!("Points: {point_count}"), 20.0, 30.0, 24.0, WHITE);
         next_frame().await;
     }
 }

@@ -25,7 +25,7 @@ pub fn  draw_line_points(points: &Vec<Point>) {
         
         if i + 1 < points.len()  {
             draw_line(points[i+1].x, points[i+1].y, 
-        points[i].x, points[i].y, 0.8, PINK);
+        points[i].x, points[i].y, 1.0, VIOLET);
         }
     }
 }

@@ -4,10 +4,11 @@ mod drawing;
 mod test_units;
 
 use macroquad::prelude::*;
+use macroquad::window::miniquad;
 use drawing::*;
 use chaikin::*;
 
-#[macroquad::main("CHAIKIN")]
+#[macroquad::main(conf_window)]
 async fn main() {
     let mut points: Vec<Point> = vec![];
     let mut current_points: Vec<Point> = vec![];
@@ -55,9 +56,20 @@ async fn main() {
         draw_circle_point(&points);
         if is_animated {
             draw_line_points(&current_points);
-        } else {
-            draw_line_points(&points);
-        }
+        } 
         next_frame().await;
+    }
+}
+
+fn conf_window() -> Conf {
+    Conf{
+        window_title:"CHAIKIN".to_string(),
+        window_width:900,
+        window_height:900,
+        window_resizable:false,
+        fullscreen: false,
+        ..Default::default()
+
+
     }
 }

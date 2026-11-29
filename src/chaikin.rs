@@ -43,14 +43,29 @@ mod tests {
     #[test]
     fn test_coordinates() {
         let out = chaikin_iteration(&[pt(0.0, 0.0), pt(100.0, 0.0), pt(100.0, 100.0)]);
+        assert_eq!((out[0].x, out[0].y), (0.0, 0.0));
         assert_eq!((out[1].x, out[1].y), (75.0, 0.0));
         assert_eq!((out[2].x, out[2].y), (100.0, 25.0));
+        assert_eq!((out[3].x, out[3].y), (100.0, 100.0));
     }
 
     #[test]
     fn test_point_count() {
         let out = chaikin_iteration(&[pt(0.0, 0.0), pt(50.0, 50.0), pt(100.0, 0.0)]);
         assert_eq!(out.len(), 2 * 3 - 2);
+    }
+
+    #[test]
+    fn test_seven_iterations_count() {
+        let mut pts = vec![pt(0.0, 0.0), pt(50.0, 50.0), pt(100.0, 0.0)];
+
+        for _ in 0..7 {
+            let n = pts.len();
+            pts = chaikin_iteration(&pts);
+            assert_eq!(pts.len(), 2 * n - 2);
+        }
+
+        assert_eq!(pts.len(), 2);
     }
 
     #[test]

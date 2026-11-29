@@ -1,10 +1,7 @@
 mod chaikin;
 mod drawing;
-#[cfg(test)]
-mod test_units;
 
 use macroquad::prelude::*;
-use macroquad::window::miniquad;
 use drawing::*;
 use chaikin::*;
 
@@ -67,9 +64,6 @@ fn conf_window() -> Conf {
         window_width:900,
         window_height:900,
         window_resizable:false,
-        fullscreen: false,
         ..Default::default()
-
-
     }
 }

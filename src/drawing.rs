@@ -15,7 +15,7 @@ pub fn add_point(points: &mut Vec<Point>, point: (f32, f32)) {
 
 pub fn draw_circle_point(points: &Vec<Point>) {
     for point in points {
-        draw_circle(point.x, point.y, 2.0, WHITE);
+        draw_circle_lines(point.x, point.y, 2.0, 1.0, WHITE);
     }    
 }
 

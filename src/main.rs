@@ -44,7 +44,7 @@ async fn main() {
 
         if is_animated {
             let current_time = get_time();
-            if current_time - last_iteration_time >= 3.0 {
+            if current_time - last_iteration_time >= 0.8 {
                 if iteration < 7 {
                     current_points = chaikin_iteration(&current_points);
                     iteration += 1;
